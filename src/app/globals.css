@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Paper & Light Surfaces */
+  --color-paper: #f8f9fa;
+  --color-paper-muted: #f1f4f8;
+  --color-surface: #ffffff;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+
+  /* Ink & Typography */
+  --color-ink: #0f172a;
+  --color-ink-body: #334155;
+  --color-ink-muted: #64748b;
+
+  /* Obsidian Navy Contrast */
+  --color-obsidian: #0b1220;
+  --color-obsidian-soft: #131d31;
+  --color-obsidian-elevated: #17233a;
+  --color-obsidian-line: #1e2d45;
+
+  /* Zee Azure Brand Accent (refined from business card) */
+  --color-azure: #0077b6;
+  --color-azure-hover: #005f92;
+  --color-azure-bright: #38bdf8;
+  --color-azure-tint: #ebf5fb;
+
+  /* Fonts mapped from next/font/google */
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink-body);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-azure);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: #0077b6;
+    color: #ffffff;
+  }
+}
+
+/* Custom architectural hairline grid */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Refined Leaflet map overrides */
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  background-color: #eef2f6 !important;
+  z-index: 10;
+}
+
+/* Calm, editorial monochrome-slate wash over OpenStreetMap tiles */
+.leaflet-tile-pane {
+  filter: grayscale(80%) contrast(94%) brightness(102%) saturate(75%);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 6px !important;
+  box-shadow: 0 12px 32px rgba(11, 18, 32, 0.14) !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 2px !important;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px !important;
+  line-height: 1.45 !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 6px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(11, 18, 32, 0.08) !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  font-size: 16px !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #ebf5fb !important;
+  color: #0077b6 !important;
+}
+
+.zee-map-pin {
+  background: transparent;
+  border: none;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  color: #475569 !important;
+}
